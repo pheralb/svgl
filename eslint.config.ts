@@ -8,9 +8,6 @@ import ts from "typescript-eslint";
 import svelte from "eslint-plugin-svelte";
 import prettier from "eslint-config-prettier";
 
-// Svelte Config:
-import svelteConfig from "./svelte.config.js";
-
 // Ignore files:
 const gitignorePath = fileURLToPath(new URL("./.gitignore", import.meta.url));
 
@@ -52,7 +49,6 @@ export default [
         projectService: true,
         extraFileExtensions: [".svelte"],
         parser: ts.parser,
-        svelteConfig,
       },
     },
     rules: {
