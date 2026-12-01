@@ -44,6 +44,7 @@
   "dependencies": {
     "@shikijs/langs": "4.6.0",
     "@shikijs/themes": "4.6.0",
+    "@svgt/core": "0.1.0",
     "fuse.js": "7.5.0",
     "jszip": "3.10.2",
     "mode-watcher": "1.1.0",
