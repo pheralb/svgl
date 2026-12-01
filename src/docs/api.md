@@ -94,6 +94,39 @@ https://api.svgl.app?limit=10
 ]
 ```
 
+### Pagination
+
+Use the `page` parameter to get the SVGs page by page. `limit` sets the number of SVGs per page (default `50`, max `100`):
+
+```bash
+https://api.svgl.app?page=2&limit=20
+```
+
+Pagination also works with search and categories:
+
+```bash
+https://api.svgl.app?search=google&page=1&limit=10
+https://api.svgl.app/category/software?page=2
+```
+
+The response is the same array of SVGs, and the pagination info is sent in the response headers:
+
+| Header          | Description                                         |
+| --------------- | --------------------------------------------------- |
+| `X-Total-Count` | Total number of SVGs                                |
+| `X-Total-Pages` | Total number of pages                               |
+| `X-Page`        | Current page                                        |
+| `X-Per-Page`    | Number of SVGs per page                             |
+| `Link`          | URLs of the `first`, `prev`, `next` and `last` page |
+
+```ts
+const response = await fetch("https://api.svgl.app?page=1&limit=20");
+const svgs = await response.json();
+const totalPages = Number(response.headers.get("X-Total-Pages"));
+```
+
+> A page past the last one returns an empty array. If `page` or `limit` are not valid, the API returns a `400` error.
+
 ### Get SVGs by category
 
 ```bash
