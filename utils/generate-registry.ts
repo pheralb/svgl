@@ -8,7 +8,7 @@ import { execSync } from "child_process";
 import { svgs } from "../src/data/svgs";
 import { optimizeSvg } from "../src/utils/optimizeSvg";
 import { parseSvgFilename } from "../src/utils/parseSvgFilename";
-import { parseReactSvgContent } from "../src/utils/parseReactSvgContent";
+import { transform } from "@svgt/core/react";
 
 // ⚙️ Settings:
 const REGENERATE_ALL = true;
@@ -204,12 +204,9 @@ async function convertSvgToReact(svgPath: string): Promise<string> {
     log: true,
     firstUpperCase: true,
   });
-  const code = await parseReactSvgContent({
-    componentName,
-    svgCode: optimizedSvg,
-    typescript: true,
+  return transform(optimizedSvg, {
+    output: { name: componentName, exportType: "directly" },
   });
-  return code;
 }
 
 async function cleanupDirectory(dirPath: string) {

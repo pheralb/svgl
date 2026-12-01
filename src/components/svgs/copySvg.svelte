@@ -25,13 +25,10 @@
   import CopyShadcnCommand from "@/components/svgs/copyShadcnCommand.svelte";
 
   // Templates:
+  import type { Framework } from "@svgt/core";
+  import { FRAMEWORKS } from "@svgt/core/frameworks";
   import { getSource } from "@/templates/getSource";
-  import { getVueCode } from "@/templates/getVueCode";
-  import { getReactCode } from "@/templates/getReactCode";
-  import { getAstroCode } from "@/templates/getAstroCode";
-  import { getSvelteCode } from "@/templates/getSvelteCode";
-  import { getAngularCode } from "@/templates/getAngularCode";
-  import { getWebComponent } from "@/templates/getWebComponent";
+  import { getComponentCode } from "@/templates/getComponentCode";
 
   // SVGs:
   import Vue from "@/components/logos/vue.svelte";
@@ -145,235 +142,56 @@
     });
   };
 
-  // Convert SVG as React component:
-  const convertSvgReactComponent = async (tsx: boolean) => {
+  // Copy SVG as a framework component (React, Vue, Svelte, Angular, Astro, Web Components):
+  const copyAsComponent = async (framework: Framework, typescript = true) => {
     const svgUrlToCopy = getSvgUrl();
     optionsOpen = false;
-
     isLoading = true;
 
-    const title = svgInfo.title.split(" ").join("");
-    let content = await getSource({
-      url: svgUrlToCopy,
-      optimize,
-    });
-
-    if (svgUrlToCopy) {
-      content = prefixSvgIds(content, getPrefixFromSvgUrl(svgUrlToCopy));
-    }
-
-    const dataComponent = {
-      code: content,
-      typescript: tsx,
-      name: title,
-      optimize,
-    };
-    const { data, error } = await getReactCode(dataComponent);
-
-    if (error || !data) {
-      toast.error("Failed to fetch React component", {
-        description: `${error ?? ""}`,
-        duration: 5000,
-      });
-      isLoading = false;
-      return;
-    }
-
-    await clipboard(data);
-
-    toast.success(`Copied as React ${tsx ? "TSX" : "JSX"} component`, {
-      description: `${svgInfo.title} - ${svgInfo.category}`,
-    });
-
-    isLoading = false;
-  };
-
-  // Copy SVG as Vue Component:
-  const convertSvgVueComponent = async (ts: boolean) => {
     try {
-      const svgUrlToCopy = getSvgUrl();
-
-      optionsOpen = false;
-
       let content = await getSource({
         url: svgUrlToCopy,
         optimize,
       });
 
-      if (svgUrlToCopy) {
-        content = prefixSvgIds(content, getPrefixFromSvgUrl(svgUrlToCopy));
+      if (!content) {
+        throw new Error("Failed to fetch the SVG content");
       }
-
-      const copyCode = getVueCode({
-        content: content,
-        lang: ts ? "ts" : "js",
-      });
-
-      if (copyCode) {
-        await clipboard(copyCode);
-      }
-
-      const category = Array.isArray(svgInfo?.category)
-        ? svgInfo.category.sort().join(" - ")
-        : svgInfo.category;
-
-      toast.success(`Copied as Vue ${ts ? "TS" : "JS"} component`, {
-        description: `${svgInfo?.title} - ${category}`,
-      });
-    } catch (err) {
-      console.error(`Error copying Vue component:`, err);
-      toast.error(`Failed to copy Vue component`);
-    }
-  };
-
-  // Copy SVG as Svelte Component:
-  const convertSvgSvelteComponent = async (ts: boolean) => {
-    try {
-      const svgUrlToCopy = getSvgUrl();
-
-      optionsOpen = false;
-
-      let content = await getSource({
-        url: svgUrlToCopy,
-        optimize,
-      });
 
       if (svgUrlToCopy) {
         content = prefixSvgIds(content, getPrefixFromSvgUrl(svgUrlToCopy));
       }
 
-      const copyCode = getSvelteCode({
-        content: content,
-        lang: ts ? "ts" : "js",
+      const code = getComponentCode({
+        svg: content,
+        framework,
+        name: svgInfo.title,
+        typescript,
       });
 
-      if (copyCode) {
-        await clipboard(copyCode);
-      }
+      await clipboard(code);
 
-      const category = Array.isArray(svgInfo?.category)
+      const category = Array.isArray(svgInfo.category)
         ? svgInfo.category.sort().join(" - ")
         : svgInfo.category;
 
-      toast.success(`Copied as Svelte ${ts ? "TS" : "JS"} component`, {
-        description: `${svgInfo?.title} - ${category}`,
+      const { label, typescriptOption } = FRAMEWORKS[framework];
+      const variant = typescriptOption
+        ? ` ${framework === "react" ? (typescript ? "TSX" : "JSX") : typescript ? "TS" : "JS"}`
+        : "";
+
+      toast.success(`Copied as ${label}${variant} component`, {
+        description: `${svgInfo.title} - ${category}`,
       });
-    } catch (err) {
-      console.error(`Error copying Svelte component:`, err);
-      toast.error(`Failed to copy Svelte component`);
-    }
-  };
-
-  // Copy SVG as Standalone Angular component:
-  const convertSvgAngularComponent = async () => {
-    isLoading = true;
-    optionsOpen = false;
-
-    const title = svgInfo.title.split(" ").join("");
-    const svgUrlToCopy = getSvgUrl();
-    let content = await getSource({
-      url: svgUrlToCopy,
-      optimize,
-    });
-
-    if (svgUrlToCopy) {
-      content = prefixSvgIds(content, getPrefixFromSvgUrl(svgUrlToCopy));
-    }
-
-    if (!content) {
-      toast.error("Failed to fetch the SVG content", {
+    } catch (error) {
+      console.error(`Error copying ${framework} component:`, error);
+      toast.error(`Failed to copy ${FRAMEWORKS[framework].label} component`, {
+        description: error instanceof Error ? error.message : undefined,
         duration: 5000,
       });
+    } finally {
       isLoading = false;
-      return;
     }
-
-    const angularComponent = getAngularCode({
-      componentName: title,
-      svgContent: content,
-    });
-
-    await clipboard(angularComponent);
-
-    toast.success(`Copied as Standalone Angular component`, {
-      description: `${svgInfo.title} - ${svgInfo.category}`,
-    });
-
-    isLoading = false;
-  };
-
-  // Copy SVG as Web Component:
-  const convertSvgWebComponent = async () => {
-    isLoading = true;
-    optionsOpen = false;
-
-    const title = svgInfo.title.split(" ").join("");
-    const svgUrlToCopy = getSvgUrl();
-    let content = await getSource({
-      url: svgUrlToCopy,
-      optimize,
-    });
-
-    if (svgUrlToCopy) {
-      content = prefixSvgIds(content, getPrefixFromSvgUrl(svgUrlToCopy));
-    }
-
-    if (!content) {
-      toast.error("Failed to fetch the SVG content", {
-        duration: 5000,
-      });
-      isLoading = false;
-      return;
-    }
-
-    const webComponentCode = getWebComponent({
-      name: title,
-      content: content,
-    });
-
-    await clipboard(webComponentCode);
-
-    toast.success(`Copied as Web Component`, {
-      description: `${svgInfo.title} - ${svgInfo.category}`,
-    });
-
-    isLoading = false;
-  };
-
-  // Copy SVG as Astro component:
-  const convertSvgAstroComponent = async () => {
-    isLoading = true;
-    optionsOpen = false;
-
-    const svgUrlToCopy = getSvgUrl();
-    let content = await getSource({
-      url: svgUrlToCopy,
-      optimize,
-    });
-
-    if (svgUrlToCopy) {
-      content = prefixSvgIds(content, getPrefixFromSvgUrl(svgUrlToCopy));
-    }
-
-    if (!content) {
-      toast.error("Failed to fetch the SVG content", {
-        duration: 5000,
-      });
-      isLoading = false;
-      return;
-    }
-
-    const astroComponentCode = getAstroCode({
-      svgContent: content,
-    });
-
-    await clipboard(astroComponentCode);
-
-    toast.success(`Copied as Astro Component`, {
-      description: `${svgInfo.title} - ${svgInfo.category}`,
-    });
-
-    isLoading = false;
   };
 </script>
 
@@ -461,7 +279,7 @@
             class="justify-start"
             title="Copy as React component"
             disabled={isLoading}
-            onclick={() => convertSvgReactComponent(true)}
+            onclick={() => copyAsComponent("react", true)}
           >
             <React size={18} />
             <span>Copy TSX</span>
@@ -471,7 +289,7 @@
             class="justify-start"
             title="Copy as React component"
             disabled={isLoading}
-            onclick={() => convertSvgReactComponent(false)}
+            onclick={() => copyAsComponent("react", false)}
           >
             <React size={18} />
             <span>Copy JSX</span>
@@ -486,7 +304,7 @@
             class="justify-start"
             title="Copy as Svelte component"
             disabled={isLoading}
-            onclick={() => convertSvgSvelteComponent(false)}
+            onclick={() => copyAsComponent("svelte", false)}
           >
             <Svelte size={18} />
             <span>Copy JS</span>
@@ -497,7 +315,7 @@
             class="justify-start"
             title="Copy as Svelte component"
             disabled={isLoading}
-            onclick={() => convertSvgSvelteComponent(true)}
+            onclick={() => copyAsComponent("svelte", true)}
           >
             <Svelte size={18} />
             <span>Copy TS</span>
@@ -512,20 +330,10 @@
             class="justify-start"
             title="Copy as Vue component"
             disabled={isLoading}
-            onclick={() => convertSvgVueComponent(false)}
+            onclick={() => copyAsComponent("vue")}
           >
             <Vue size={18} />
-            <span>Copy JS</span>
-          </Button>
-          <Button
-            variant="outline"
-            class="justify-start"
-            title="Copy as Vue component"
-            disabled={isLoading}
-            onclick={() => convertSvgVueComponent(true)}
-          >
-            <Vue size={18} />
-            <span>Copy TS</span>
+            <span>Copy Vue Component</span>
           </Button>
         </section>
       </Tabs.Content>
@@ -537,7 +345,7 @@
             class="justify-start"
             title="Copy as Standalone Component"
             disabled={isLoading}
-            onclick={() => convertSvgAngularComponent()}
+            onclick={() => copyAsComponent("angular")}
           >
             <Angular size={18} />
             <span>Copy Standalone Component</span>
@@ -552,7 +360,7 @@
             class="justify-start"
             title="Copy as Web Component"
             disabled={isLoading}
-            onclick={() => convertSvgWebComponent()}
+            onclick={() => copyAsComponent("web-components")}
           >
             <WebComponents size={18} />
             <span>Copy Web Component</span>
@@ -567,7 +375,7 @@
             class="justify-start"
             title="Copy as Astro Component"
             disabled={isLoading}
-            onclick={() => convertSvgAstroComponent()}
+            onclick={() => copyAsComponent("astro")}
           >
             <Astro size={18} />
             <span>Copy Astro Component</span>
