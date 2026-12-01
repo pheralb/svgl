@@ -9,22 +9,27 @@
     @apply scroll-m-20 text-center text-3xl font-semibold text-balance;
   }
 
+  /* Section headings: trailing line after the title */
+  & :is(h2, h3, h4):not(.not-markdown *) {
+    @apply flex scroll-m-24 items-center after:ml-4 after:h-px after:flex-1 after:bg-neutral-200 after:content-[''] first:mt-0 dark:after:bg-neutral-800;
+  }
+
   & h2:not(.not-markdown h2) {
-    @apply mt-10 mb-3 scroll-m-20 border-b border-neutral-200 pb-1.5 text-2xl font-semibold first:mt-0 dark:border-neutral-800;
+    @apply mt-16 mb-4 text-2xl font-semibold;
   }
 
   & h3:not(.not-markdown h3) {
-    @apply scroll-m-20 text-xl font-semibold [&:not(:first-child)]:mt-8 [&:not(:first-child)]:mb-3;
+    @apply mt-12 mb-3 text-xl font-semibold;
   }
 
   & h4:not(.not-markdown h4) {
-    @apply scroll-m-20 text-lg font-medium;
+    @apply mt-8 mb-2 text-lg font-medium;
   }
 
   /* Paragraphs */
 
   & p:not(.not-markdown p) {
-    @apply mb-1.5 leading-7 [&:not(:first-child)]:mt-4;
+    @apply mb-1.5 leading-7 not-first:mt-4;
   }
 
   /* Links */
@@ -42,19 +47,19 @@
   /* Tables */
 
   & table:not(.not-markdown table) {
-    @apply w-full;
+    @apply my-4 w-full text-sm;
   }
 
   & tr:not(.not-markdown tr) {
-    @apply m-0 border-t p-0 even:bg-neutral-200 dark:even:bg-neutral-800;
+    @apply m-0 border-t border-neutral-200 p-0 even:bg-neutral-100 dark:border-neutral-800 dark:even:bg-neutral-900;
   }
 
   & th:not(.not-markdown th) {
-    @apply border px-4 py-2 text-left font-bold [&[align=center]]:text-center [&[align=right]]:text-right;
+    @apply border border-neutral-200 px-4 py-2 text-left font-bold dark:border-neutral-800 [[align=center]]:text-center [[align=right]]:text-right;
   }
 
   & td:not(.not-markdown td) {
-    @apply border px-4 py-2 text-left [&[align=center]]:text-center [&[align=right]]:text-right;
+    @apply border border-neutral-200 px-4 py-2 text-left dark:border-neutral-800 [[align=center]]:text-center [[align=right]]:text-right;
   }
 
   /* Lists */
