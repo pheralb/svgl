@@ -7,6 +7,7 @@ import { compileMarkdown } from "@content-collections/markdown";
 import { defineCollection, defineConfig } from "@content-collections/core";
 
 // Plugins:
+import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
 import rehypeShiki from "@shikijs/rehype/core";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
@@ -34,6 +35,7 @@ const docs = defineCollection({
     );
     const { mtimeMs, birthtimeMs } = await fs.stat(filePath);
     const html = await compileMarkdown(context, document, {
+      remarkPlugins: [remarkGfm],
       rehypePlugins: [
         [rehypeShiki, highlighter, rehypeShikiOptions],
         rehypeExternalLinks,

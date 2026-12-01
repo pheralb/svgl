@@ -90,15 +90,14 @@ export const rehypeCopyBtn = () => {
             type: "button",
             title: "Copy code to clipboard",
             class: cn(
-              "cursor-pointer z-40 absolute top-[1px] right-[1px] px-1.5 py-0.5 rounded-bl-md",
-              "border-b border-l border-neutral-200 dark:border-neutral-800",
+              "cursor-pointer px-1.5 py-0.5",
               "transition-colors text-neutral-500 dark:text-neutral-400 hover:text-black dark:hover:text-white",
             ),
             onclick: `
             const button = this;
             const copyIcon = button.querySelector('svg:first-child');
             const successIcon = button.querySelector('svg:last-child');
-            const codeBlock = button.nextElementSibling;
+            const codeBlock = button.closest('[data-code-block]').querySelector('pre');
             navigator.clipboard.writeText(codeBlock.innerText).then(() => {
               copyIcon.style.display = 'none';
               successIcon.style.display = 'inline';
@@ -113,11 +112,39 @@ export const rehypeCopyBtn = () => {
           },
           children: [copyIcon, successIcon],
         };
+        // Added by the Shiki transformer in @/utils/shiki:
+        const language = node.properties?.["data-language"];
+        const languageLabel =
+          typeof language === "string" && language !== "text"
+            ? {
+                type: "element",
+                tagName: "span",
+                properties: {
+                  class: cn(
+                    "flex items-center px-1.5 font-mono text-[11px] select-none",
+                    "border-r border-neutral-200 dark:border-neutral-800",
+                    "text-neutral-500 dark:text-neutral-400",
+                  ),
+                },
+                children: [{ type: "text", value: language }],
+              }
+            : null;
+        const toolbar = {
+          type: "element",
+          tagName: "div",
+          properties: {
+            class: cn(
+              "z-40 absolute top-px right-px flex items-stretch rounded-bl-md",
+              "border-b border-l border-neutral-200 dark:border-neutral-800",
+            ),
+          },
+          children: languageLabel ? [languageLabel, copyButton] : [copyButton],
+        };
         const wrapper = {
           type: "element",
           tagName: "div",
-          properties: { class: "relative" },
-          children: [copyButton, node],
+          properties: { class: "relative", "data-code-block": "" },
+          children: [toolbar, node],
         };
         parent.children[index] = wrapper;
       }
