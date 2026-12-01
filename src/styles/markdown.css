@@ -9,13 +9,18 @@
     @apply scroll-m-20 text-center text-3xl font-semibold text-balance;
   }
 
-  /* Section headings: trailing line after the title */
   & :is(h2, h3, h4):not(.not-markdown *) {
-    @apply flex scroll-m-24 items-center after:ml-4 after:h-px after:flex-1 after:bg-neutral-200 after:content-[''] first:mt-0 dark:after:bg-neutral-800;
+    @apply scroll-m-24 first:mt-0;
   }
 
+  /* h2: bottom border */
   & h2:not(.not-markdown h2) {
-    @apply mt-16 mb-4 text-2xl font-semibold;
+    @apply mt-16 mb-4 border-b border-neutral-200 pb-2 text-2xl font-semibold dark:border-neutral-800;
+  }
+
+  /* h3 & h4: trailing line after the title */
+  & :is(h3, h4):not(.not-markdown *) {
+    @apply flex items-center after:ml-4 after:h-px after:flex-1 after:bg-neutral-200 after:content-[''] dark:after:bg-neutral-800;
   }
 
   & h3:not(.not-markdown h3) {
