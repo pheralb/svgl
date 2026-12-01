@@ -155,6 +155,52 @@ https://api.svgl.app/svg/adobe.svg?no-optimize
 </svg>
 ```
 
+### Get the SVG as a component
+
+Transform any SVG into a component for your framework using [svgt](https://svgt.pheralb.dev) with the `framework` parameter:
+
+```bash
+https://api.svgl.app/svg/adobe.svg?framework=react
+```
+
+Available frameworks:
+
+| Framework      | Value            | TypeScript / JavaScript |
+| -------------- | ---------------- | ----------------------- |
+| React          | `react`          | ✅                      |
+| Svelte         | `svelte`         | ✅                      |
+| Vue            | `vue`            | -                       |
+| Angular        | `angular`        | -                       |
+| Astro          | `astro`          | ✅                      |
+| Web Components | `web-components` | ✅                      |
+
+The component is generated in TypeScript by default. Use `typescript=false` to get JavaScript (only for frameworks that support it):
+
+```bash
+https://api.svgl.app/svg/adobe.svg?framework=react&typescript=false
+```
+
+The SVG is optimized before the transformation. You can combine it with `no-optimize`:
+
+```bash
+https://api.svgl.app/svg/adobe.svg?framework=svelte&no-optimize
+```
+
+```tsx
+// Returns (text/plain):
+import type { SVGProps } from "react";
+
+const Adobe = (props: SVGProps<SVGSVGElement>) => (
+  <svg viewBox="0 0 91 80" fill="none" {...props}>
+    ...
+  </svg>
+);
+
+export default Adobe;
+```
+
+> The component name is generated from the file name (`adobe.svg` → `Adobe`). If the `framework` value is not valid, the API returns a `400` error with the list of available frameworks.
+
 ### Search SVG by title
 
 ```bash
