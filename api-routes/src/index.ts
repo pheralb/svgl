@@ -14,6 +14,8 @@ import type { Category } from "@/data/types/categories";
 import { addFullUrl } from "@/utils/addFullUrl";
 import { optimizeSvg } from "@/utils/optimizeSvg";
 import { logger } from "@/utils/logger";
+import { getComponentCode, isFramework } from "@/utils/getComponentCode";
+import { FRAMEWORK_IDS } from "@svgt/core/frameworks";
 
 import { env } from "./env";
 import { createRateLimiter } from "./ratelimit";
@@ -107,17 +109,44 @@ app.get("/category/:category", (req, res) => {
 });
 
 // 🌱 GET /svg/:filename — fetch SVG file with optional optimization
+// or transform it into a framework component with ?framework=react
 app.get("/svg/:filename", async (req, res) => {
   const fileName = req.params["filename"] as string;
   const noOptimize = req.query["no-optimize"];
+  const framework = req.query["framework"];
+  const typescript = req.query["typescript"] !== "false";
+
+  if (
+    framework !== undefined &&
+    (typeof framework !== "string" || !isFramework(framework))
+  ) {
+    res.status(400).json({
+      error: `❌ (SVGL - API) Invalid framework. Use one of: ${FRAMEWORK_IDS.join(", ")}`,
+    });
+    return;
+  }
 
   try {
     const response = await fetch(`https://svgl.app/library/${fileName}`);
     if (!response.ok) throw new Error("Network response was not ok");
-    const svg = await response.text();
+    const rawSvg = await response.text();
+    const svg = noOptimize !== undefined ? rawSvg : optimizeSvg(rawSvg);
+
+    if (framework) {
+      try {
+        const code = getComponentCode({ svg, framework, fileName, typescript });
+        res.setHeader("Content-Type", "text/plain; charset=utf-8");
+        res.send(code);
+      } catch (err: unknown) {
+        res.status(500).json({
+          error: `❌ (SVGL - API) Could not transform the SVG - ${err}`,
+        });
+      }
+      return;
+    }
 
     res.setHeader("Content-Type", "image/svg+xml; charset=utf-8");
-    res.send(noOptimize !== undefined ? svg : optimizeSvg(svg));
+    res.send(svg);
   } catch (err: unknown) {
     res
       .status(404)
