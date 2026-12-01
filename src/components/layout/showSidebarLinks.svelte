@@ -16,6 +16,8 @@
   import Heart from "@lucide/svelte/icons/heart";
   import Cloud from "@lucide/svelte/icons/cloud";
   import Submit from "@lucide/svelte/icons/send";
+  import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
+  import WandSparkles from "@lucide/svelte/icons/wand-sparkles";
 
   import Github from "@/components/logos/github.svelte";
   import Shadcn from "@/components/logos/shadcn.svelte";
@@ -94,6 +96,16 @@
   <Box size={16} />
   <p class="truncate">Extensions</p>
 </InternalLink>
+<ExternalLink
+  href={globals.svgtUrl}
+  className={cn(sidebarItemClasses.base, "flex justify-between")}
+>
+  <div class="flex items-center space-x-3">
+    <WandSparkles size={16} />
+    <p class="truncate">Transform SVGs</p>
+  </div>
+  <ArrowUpRight size={14} class="opacity-60" />
+</ExternalLink>
 <ExternalLink
   href={globals.submitUrl}
   className={cn(
