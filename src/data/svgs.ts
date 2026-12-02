@@ -896,6 +896,10 @@ export const svgs: iSVG[] = [
       light: "/library/netlify_light.svg",
       dark: "/library/netlify_dark.svg",
     },
+    wordmark: {
+      light: "/library/netlify_wordmark_light.svg",
+      dark: "/library/netlify_wordmark_dark.svg",
+    },
     url: "https://www.netlify.com/",
   },
   {
