@@ -5343,4 +5343,68 @@ export const svgs: iSVG[] = [
     },
     url: "https://logbrew.co/",
   },
+  {
+    title: "Airbyte",
+    category: ["Automation", "Sync Engine"],
+    route: "/library/airbyte.svg",
+    url: "https://airbyte.com/",
+  },
+  {
+    title: "Airtable",
+    category: ["Database", "Software"],
+    route: "/library/airtable.svg",
+    url: "https://www.airtable.com/",
+  },
+  {
+    title: "BigQuery",
+    category: ["Database", "Google"],
+    route: "/library/bigquery.svg",
+    url: "https://cloud.google.com/bigquery",
+  },
+  {
+    title: "Box",
+    category: "Software",
+    route: "/library/box.svg",
+    url: "https://www.box.com/",
+  },
+  {
+    title: "HUD",
+    category: ["AI", "Platform"],
+    route: {
+      light: "/library/hud-light.svg",
+      dark: "/library/hud-dark.svg",
+    },
+    url: "https://hud.ai/",
+  },
+  {
+    title: "Make",
+    category: "Automation",
+    route: "/library/make.svg",
+    url: "https://www.make.com/",
+  },
+  {
+    title: "monday.com",
+    category: ["Automation", "Software"],
+    route: "/library/monday.svg",
+    url: "https://monday.com/",
+  },
+  {
+    title: "Snowflake",
+    category: ["Analytics", "Database"],
+    route: "/library/snowflake.svg",
+    url: "https://www.snowflake.com/",
+    brandUrl: "https://www.snowflake.com/en/brand-guidelines/",
+  },
+  {
+    title: "Tableau",
+    category: "Analytics",
+    route: "/library/tableau.svg",
+    url: "https://www.tableau.com/",
+  },
+  {
+    title: "Zapier",
+    category: "Automation",
+    route: "/library/zapier.svg",
+    url: "https://zapier.com/",
+  },
 ];
