@@ -5350,4 +5350,17 @@ export const svgs: iSVG[] = [
     },
     url: "https://logbrew.co/",
   },
+  {
+    title: "Amux AI",
+    category: ["AI", "Platform"],
+    route: {
+      light: "/library/amux-ai-light.svg",
+      dark: "/library/amux-ai-dark.svg",
+    },
+    wordmark: {
+      light: "/library/amux-ai-wordmark-light.svg",
+      dark: "/library/amux-ai-wordmark-dark.svg",
+    },
+    url: "https://amux.ai/",
+  },
 ];
