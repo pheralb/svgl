@@ -2,6 +2,16 @@ import type { iSVG } from "@/types/svg";
 
 export const svgs: iSVG[] = [
   {
+    title: "Format",
+    category: ["Library", "Devtool", "Software"],
+    route: "/library/format.svg",
+    wordmark: {
+      light: "/library/format-wordmark-light.svg",
+      dark: "/library/format-wordmark-dark.svg",
+    },
+    url: "https://format.dev/",
+  },
+  {
     title: "Devin",
     category: ["AI", "Devtool"],
     route: "/library/devin.svg",
