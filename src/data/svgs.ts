@@ -5363,4 +5363,19 @@ export const svgs: iSVG[] = [
     },
     url: "https://amux.ai/",
   },
+
+  {
+    title: "Nomi",
+    category: ["AI", "Devtool", "Platform"],
+    route: {
+      light: "/library/nomi-light.svg",
+      dark: "/library/nomi-dark.svg",
+    },
+    wordmark: {
+      light: "/library/nomi-wordmark-light.svg",
+      dark: "/library/nomi-wordmark-dark.svg",
+    },
+    url: "https://withnomi.app",
+    brandUrl: "https://github.com/Cookieboty/nomi/tree/main/docs/brand",
+  },
 ];
