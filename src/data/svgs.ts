@@ -5363,4 +5363,10 @@ export const svgs: iSVG[] = [
     },
     url: "https://amux.ai/",
   },
+  {
+    title: "SeeRepo",
+    category: ["AI", "Devtool"],
+    route: "/library/seerepo.svg",
+    url: "https://seerepo.com/",
+  },
 ];
