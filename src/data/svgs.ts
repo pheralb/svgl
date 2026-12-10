@@ -5363,4 +5363,14 @@ export const svgs: iSVG[] = [
     },
     url: "https://amux.ai/",
   },
+  {
+    title: "Subquadratic",
+    category: "AI",
+    route: "/library/subquadratic.svg",
+    wordmark: {
+      light: "/library/subquadratic-wordmark-light.svg",
+      dark: "/library/subquadratic-wordmark-dark.svg",
+    },
+    url: "https://subq.ai/",
+  },
 ];
