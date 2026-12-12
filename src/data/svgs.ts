@@ -5363,4 +5363,10 @@ export const svgs: iSVG[] = [
     },
     url: "https://amux.ai/",
   },
+  {
+    title: "Edge-TTS",
+    category: "AI",
+    route: "/library/edge-tts.svg",
+    url: "https://edge-tts.com/"
+  }
 ];
