@@ -5363,4 +5363,13 @@ export const svgs: iSVG[] = [
     },
     url: "https://amux.ai/",
   },
+  {
+    title: "A7s Analytics",
+    category: ["Analytics", "AI"],
+    route: {
+      light: "/library/a7s-ai-light.svg",
+      dark: "/library/a7s-ai-dark.svg",
+    },
+    url: "https://a7s.ai/",
+  },
 ];
