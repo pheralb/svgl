@@ -21,7 +21,7 @@
     const newSorted = !sorted;
     sorted = newSorted;
 
-    const params = new SvelteURLSearchParams(page.url.searchParams);
+    const params = new SvelteURLSearchParams(page.url.search);
     if (newSorted) {
       params.set("sort", "alphabetical");
     } else {
@@ -29,9 +29,8 @@
     }
 
     goto(`?${params.toString()}`, {
-      keepFocus: true,
-      noScroll: true,
-      replaceState: true,
+      reset: false,
+      replace: true,
     });
 
     onSortedChange(sorted);

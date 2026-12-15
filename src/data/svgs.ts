@@ -2,6 +2,72 @@ import type { iSVG } from "@/types/svg";
 
 export const svgs: iSVG[] = [
   {
+    title: "Devin",
+    category: ["AI", "Devtool"],
+    route: "/library/devin.svg",
+    url: "https://devin.ai/",
+  },
+  {
+    title: "fx",
+    category: ["AI", "Devtool"],
+    route: "/library/fx.svg",
+    wordmark: {
+      light: "/library/fx-wordmark-light.svg",
+      dark: "/library/fx-wordmark-dark.svg",
+    },
+    url: "https://fx.sh/",
+  },
+  {
+    title: "jcode",
+    category: ["AI", "Devtool"],
+    route: {
+      light: "/library/jcode-light.svg",
+      dark: "/library/jcode-dark.svg",
+    },
+    url: "https://jcode.sh/",
+  },
+  {
+    title: "Kiro",
+    category: ["AI", "Devtool"],
+    route: "/library/kiro.svg",
+    wordmark: {
+      light: "/library/kiro-wordmark-light.svg",
+      dark: "/library/kiro-wordmark-dark.svg",
+    },
+    url: "https://kiro.dev/",
+  },
+  {
+    title: "Muse",
+    category: ["AI", "Platform"],
+    route: "/library/muse.svg",
+    url: "https://ai.meta.com/muse/",
+  },
+  {
+    title: "Affinity",
+    category: ["Design", "Software"],
+    route: "/library/affinity.svg",
+    url: "https://www.affinity.studio/",
+  },
+  {
+    title: "Claude Code",
+    category: ["AI", "Devtool"],
+    route: "/library/claude-code.svg",
+    url: "https://claude.com/product/claude-code",
+  },
+  {
+    title: "Attio",
+    category: ["Software", "Platform"],
+    route: {
+      light: "/library/attio-light.svg",
+      dark: "/library/attio-dark.svg",
+    },
+    wordmark: {
+      light: "/library/attio-wordmark-light.svg",
+      dark: "/library/attio-wordmark-dark.svg",
+    },
+    url: "https://attio.com/",
+  },
+  {
     title: "Pi",
     category: ["AI", "Devtool"],
     route: "/library/pi.svg",
@@ -826,7 +892,14 @@ export const svgs: iSVG[] = [
   {
     title: "Netlify",
     category: "Hosting",
-    route: "/library/netlify.svg",
+    route: {
+      light: "/library/netlify_light.svg",
+      dark: "/library/netlify_dark.svg",
+    },
+    wordmark: {
+      light: "/library/netlify_wordmark_light.svg",
+      dark: "/library/netlify_wordmark_dark.svg",
+    },
     url: "https://www.netlify.com/",
   },
   {
@@ -1118,6 +1191,20 @@ export const svgs: iSVG[] = [
     title: "Docker",
     category: "Software",
     route: "/library/docker.svg",
+    url: "https://www.docker.com/",
+    brandUrl: "https://www.docker.com/company/newsroom/media-resources/",
+  },
+  {
+    title: "Docker (New)",
+    category: "Software",
+    route: {
+      light: "/library/docker-new-light.svg",
+      dark: "/library/docker-new-dark.svg",
+    },
+    wordmark: {
+      light: "/library/docker-new-wordmark-light.svg",
+      dark: "/library/docker-new-wordmark-dark.svg",
+    },
     url: "https://www.docker.com/",
     brandUrl: "https://www.docker.com/company/newsroom/media-resources/",
   },
@@ -3823,6 +3910,7 @@ export const svgs: iSVG[] = [
       dark: "/library/nx_dark.svg",
     },
     url: "https://nx.dev",
+    brandUrl: "https://nx.dev/brands",
   },
   {
     title: "Google Colaboratory",
@@ -5274,5 +5362,18 @@ export const svgs: iSVG[] = [
       dark: "/library/warden_wordmark_dark.svg",
     },
     url: "https://wardenprotocol.org/",
+  },
+  {
+    title: "Amux AI",
+    category: ["AI", "Platform"],
+    route: {
+      light: "/library/amux-ai-light.svg",
+      dark: "/library/amux-ai-dark.svg",
+    },
+    wordmark: {
+      light: "/library/amux-ai-wordmark-light.svg",
+      dark: "/library/amux-ai-wordmark-dark.svg",
+    },
+    url: "https://amux.ai/",
   },
 ];

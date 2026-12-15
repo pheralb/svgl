@@ -7,12 +7,11 @@ interface SearchParams {
 }
 
 const getParamValue = (key: string): string | null => {
-  const params = new SvelteURLSearchParams(page.url.searchParams);
-  return params.get(key);
+  return page.url.searchParams.get(key);
 };
 
 const addParams = ({ params }: SearchParams) => {
-  const searchParams = new SvelteURLSearchParams(page.url.searchParams);
+  const searchParams = new SvelteURLSearchParams(page.url.search);
   Object.entries(params).forEach(([key, value]) => {
     if (value) {
       searchParams.set(key, value);
@@ -21,19 +20,17 @@ const addParams = ({ params }: SearchParams) => {
     }
   });
   goto(`?${searchParams.toString()}`, {
-    keepFocus: true,
-    noScroll: true,
-    replaceState: true,
+    reset: false,
+    replace: true,
   });
 };
 
 const deleteParam = (key: string) => {
-  const params = new SvelteURLSearchParams(page.url.searchParams);
+  const params = new SvelteURLSearchParams(page.url.search);
   params.delete(key);
   goto(`?${params.toString()}`, {
-    keepFocus: true,
-    noScroll: true,
-    replaceState: true,
+    reset: false,
+    replace: true,
   });
 };
 

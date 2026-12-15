@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { PageProps } from "./$types";
-  import { browser } from "$app/environment";
+  import { browser } from "$app/env";
 
   import { cn } from "@/utils/cn";
   import { svgsData } from "@/data";

@@ -2,7 +2,7 @@ import type { iSVG } from "@/types/svg";
 import { svgs } from "@/data/svgs";
 
 import { writable } from "svelte/store";
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 
 const localStorageKey = "svgl_favorites";
 

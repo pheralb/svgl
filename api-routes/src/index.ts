@@ -14,6 +14,9 @@ import type { Category } from "@/data/types/categories";
 import { addFullUrl } from "@/utils/addFullUrl";
 import { optimizeSvg } from "@/utils/optimizeSvg";
 import { logger } from "@/utils/logger";
+import { getComponentCode, isFramework } from "@/utils/getComponentCode";
+import { paginate, PAGINATION_HEADERS } from "@/utils/paginate";
+import { FRAMEWORK_IDS } from "@svgt/core/frameworks";
 
 import { env } from "./env";
 import { createRateLimiter } from "./ratelimit";
@@ -35,7 +38,13 @@ logger.info("Redis connected");
 const app = express();
 
 app.set("trust proxy", 1);
-app.use(cors({ origin: env.CORS_ORIGIN, methods: ["GET", "OPTIONS"] }));
+app.use(
+  cors({
+    origin: env.CORS_ORIGIN,
+    methods: ["GET", "OPTIONS"],
+    exposedHeaders: PAGINATION_HEADERS,
+  }),
+);
 app.use(express.json());
 app.use((_req, res, next) => {
   res.setHeader("Cache-Control", "no-store");
@@ -43,32 +52,28 @@ app.use((_req, res, next) => {
 });
 app.use(createRateLimiter(redis));
 
-// 🌱 GET / — all SVGs with optional limit and search
+// 🌱 GET / — all SVGs with optional search and pagination (?page=&limit=)
 app.get("/", (req, res) => {
-  const limit = req.query["limit"] as string | undefined;
-  const search = req.query["search"] as string | undefined;
+  const search = req.query["search"];
 
-  if (limit) {
-    const n = parseInt(limit);
-    if (!isNaN(n)) {
-      res.json(fullRouteSvgsData.slice(0, n));
-      return;
-    }
-  }
+  let results = fullRouteSvgsData;
 
-  if (search) {
-    const results = fullRouteSvgsData.filter((svg) =>
+  if (typeof search === "string" && search) {
+    results = fullRouteSvgsData.filter((svg) =>
       svg.title.toLowerCase().includes(search.toLowerCase()),
     );
     if (results.length === 0) {
       res.status(404).json({ error: "❌ (SVGL - API) SVG not found" });
       return;
     }
-    res.json(results);
-    return;
   }
 
-  res.json(fullRouteSvgsData);
+  const page = paginate(req, res, results);
+  if (!page.ok) {
+    res.status(400).json({ error: `❌ (SVGL - API) ${page.error}` });
+    return;
+  }
+  res.json(page.items);
 });
 
 // 🌱 GET /categories — category list with totals
@@ -103,21 +108,54 @@ app.get("/category/:category", (req, res) => {
     res.status(404).json({ error: "❌ (SVGL - API) Category not found" });
     return;
   }
-  res.json(results);
+
+  const page = paginate(req, res, results);
+  if (!page.ok) {
+    res.status(400).json({ error: `❌ (SVGL - API) ${page.error}` });
+    return;
+  }
+  res.json(page.items);
 });
 
 // 🌱 GET /svg/:filename — fetch SVG file with optional optimization
+// or transform it into a framework component with ?framework=react
 app.get("/svg/:filename", async (req, res) => {
   const fileName = req.params["filename"] as string;
   const noOptimize = req.query["no-optimize"];
+  const framework = req.query["framework"];
+  const typescript = req.query["typescript"] !== "false";
+
+  if (
+    framework !== undefined &&
+    (typeof framework !== "string" || !isFramework(framework))
+  ) {
+    res.status(400).json({
+      error: `❌ (SVGL - API) Invalid framework. Use one of: ${FRAMEWORK_IDS.join(", ")}`,
+    });
+    return;
+  }
 
   try {
     const response = await fetch(`https://svgl.app/library/${fileName}`);
     if (!response.ok) throw new Error("Network response was not ok");
-    const svg = await response.text();
+    const rawSvg = await response.text();
+    const svg = noOptimize !== undefined ? rawSvg : optimizeSvg(rawSvg);
+
+    if (framework) {
+      try {
+        const code = getComponentCode({ svg, framework, fileName, typescript });
+        res.setHeader("Content-Type", "text/plain; charset=utf-8");
+        res.send(code);
+      } catch (err: unknown) {
+        res.status(500).json({
+          error: `❌ (SVGL - API) Could not transform the SVG - ${err}`,
+        });
+      }
+      return;
+    }
 
     res.setHeader("Content-Type", "image/svg+xml; charset=utf-8");
-    res.send(noOptimize !== undefined ? svg : optimizeSvg(svg));
+    res.send(svg);
   } catch (err: unknown) {
     res
       .status(404)
