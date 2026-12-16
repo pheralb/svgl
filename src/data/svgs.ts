@@ -5363,4 +5363,26 @@ export const svgs: iSVG[] = [
     },
     url: "https://amux.ai/",
   },
+  {
+    title: "LucideSEO",
+    category: ["Software", "AI"],
+    route: "/library/lucideseo.svg",
+    wordmark: {
+      light: "/library/lucideseo-wordmark-light.svg",
+      dark: "/library/lucideseo-wordmark-dark.svg",
+    },
+    url: "https://lucideseo.com/",
+    brandUrl: "https://lucideseo.com/brand/",
+  },
+  {
+    title: "LucideSEO",
+    subTitle: "Logomark",
+    category: ["Software", "AI"],
+    route: {
+      light: "/library/lucideseo-logomark-light.svg",
+      dark: "/library/lucideseo-logomark-dark.svg",
+    },
+    url: "https://lucideseo.com/",
+    brandUrl: "https://lucideseo.com/brand/",
+  },
 ];
