@@ -2,6 +2,16 @@ import type { iSVG } from "@/types/svg";
 
 export const svgs: iSVG[] = [
   {
+    title: "XCircle",
+    category: ["Social", "Software"],
+    route: "/library/xcircle.svg",
+    wordmark: {
+      light: "/library/xcircle-wordmark-light.svg",
+      dark: "/library/xcircle-wordmark-dark.svg",
+    },
+    url: "https://xcircle.me/",
+  },
+  {
     title: "Devin",
     category: ["AI", "Devtool"],
     route: "/library/devin.svg",
