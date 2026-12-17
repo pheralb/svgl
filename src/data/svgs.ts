@@ -2,6 +2,19 @@ import type { iSVG } from "@/types/svg";
 
 export const svgs: iSVG[] = [
   {
+    title: "SureThing",
+    category: ["AI", "Software"],
+    route: {
+      light: "/library/surething-light.svg",
+      dark: "/library/surething-dark.svg",
+    },
+    wordmark: {
+      light: "/library/surething-wordmark-light.svg",
+      dark: "/library/surething-wordmark-dark.svg",
+    },
+    url: "https://surething.io/",
+  },
+  {
     title: "Devin",
     category: ["AI", "Devtool"],
     route: "/library/devin.svg",
