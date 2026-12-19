@@ -5363,4 +5363,14 @@ export const svgs: iSVG[] = [
     },
     url: "https://amux.ai/",
   },
+  {
+    title: "JamFrame",
+    category: ["Design", "Automation", "Platform"],
+    route: "/library/jamframe.svg",
+    wordmark: {
+      light: "/library/jamframe_wordmark_light.svg",
+      dark: "/library/jamframe_wordmark_dark.svg",
+    },
+    url: "https://jamframe.com",
+  },
 ];
