@@ -5363,4 +5363,10 @@ export const svgs: iSVG[] = [
     },
     url: "https://amux.ai/",
   },
+  {
+    title: "Seonix",
+    category: ["AI", "Automation"],
+    route: "/library/seonix.svg",
+    url: "https://seonix.ai/",
+  },
 ];
