@@ -5363,4 +5363,23 @@ export const svgs: iSVG[] = [
     },
     url: "https://amux.ai/",
   },
+  {
+    title: "ArabyHost",
+    category: "Hosting",
+    route: "/library/arabyhost.svg",
+    wordmark: {
+      light: "/library/arabyhost-wordmark-light.svg",
+      dark: "/library/arabyhost-wordmark-dark.svg",
+    },
+    url: "https://arabyhost.com/en/",
+  },
+  {
+    title: "ArabyBot",
+    category: ["AI", "Communications"],
+    route: {
+      light: "/library/arabybot-light.svg",
+      dark: "/library/arabybot-dark.svg",
+    },
+    url: "https://arabybot.com/",
+  },
 ];
