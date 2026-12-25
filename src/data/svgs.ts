@@ -5363,4 +5363,14 @@ export const svgs: iSVG[] = [
     },
     url: "https://amux.ai/",
   },
+  {
+    title: "Name.com",
+    category: "Hosting",
+    route: "/library/name-com.svg",
+    wordmark: {
+      light: "/library/name-com-wordmark-light.svg",
+      dark: "/library/name-com-wordmark-dark.svg",
+    },
+    url: "https://www.name.com/",
+  },
 ];
