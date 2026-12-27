@@ -5363,4 +5363,17 @@ export const svgs: iSVG[] = [
     },
     url: "https://amux.ai/",
   },
+  {
+    title: "QingIcon",
+    category: ["Design", "Library"],
+    route: {
+      light: "/library/qingicon-light.svg",
+      dark: "/library/qingicon-dark.svg",
+    },
+    wordmark: {
+      light: "/library/qingicon-wordmark-light.svg",
+      dark: "/library/qingicon-wordmark-dark.svg",
+    },
+    url: "https://qingicon.com",
+  },
 ];
