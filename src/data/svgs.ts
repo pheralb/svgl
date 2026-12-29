@@ -5363,4 +5363,17 @@ export const svgs: iSVG[] = [
     },
     url: "https://amux.ai/",
   },
+  {
+    title: "Zipline",
+    category: ["Devtool", "Software", "Platform"],
+    route: {
+      light: "/library/zipline-light.svg",
+      dark: "/library/zipline-dark.svg",
+    },
+    wordmark: {
+      light: "/library/zipline-wordmark-light.svg",
+      dark: "/library/zipline-wordmark-dark.svg",
+    },
+    url: "https://zipline.fast/",
+  },
 ];
