@@ -13,7 +13,7 @@ The API is currently open to everyone and does not require any authentication. H
 
 To avoid hitting the rate limit, it's recommended to cache the API responses on your side (e.g. for a few minutes) instead of requesting the same data on every call.
 
-> Don't use the API for create the same product as SVGL. The API is intended to be used for extensions, plugins, or other tools that can help the community.
+> Don't use the API to create the same product as SVGL. The API is intended to be used for extensions, plugins, or other tools that can help the community.
 
 ## Base URLs
 
