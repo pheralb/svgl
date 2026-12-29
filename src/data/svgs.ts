@@ -5363,4 +5363,13 @@ export const svgs: iSVG[] = [
     },
     url: "https://amux.ai/",
   },
+  {
+    title: "SkillsMP",
+    category: ["AI", "Marketplace"],
+    route: {
+      light: "/library/skillsmp-light.svg",
+      dark: "/library/skillsmp-dark.svg",
+    },
+    url: "https://skillsmp.com/",
+  },
 ];
