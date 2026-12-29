@@ -5363,4 +5363,29 @@ export const svgs: iSVG[] = [
     },
     url: "https://amux.ai/",
   },
+  {
+    title: "LaunchYay",
+    category: "Platform",
+    route: "/library/launchyay.svg",
+    wordmark: {
+      light: "/library/launchyay-wordmark-light.svg",
+      dark: "/library/launchyay-wordmark-dark.svg",
+    },
+    url: "https://launchyay.com/",
+    brandUrl: "https://launchyay.com/brand",
+  },
+  {
+    title: "Skip The Rest",
+    category: "Software",
+    route: {
+      light: "/library/skip-the-rest-light.svg",
+      dark: "/library/skip-the-rest-dark.svg",
+    },
+    wordmark: {
+      light: "/library/skip-the-rest-wordmark-light.svg",
+      dark: "/library/skip-the-rest-wordmark-dark.svg",
+    },
+    url: "https://skiptherest.com/",
+    brandUrl: "https://skiptherest.com/brand",
+  },
 ];
