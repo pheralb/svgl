@@ -2,6 +2,19 @@ import type { iSVG } from "@/types/svg";
 
 export const svgs: iSVG[] = [
   {
+    title: "BlindPay",
+    category: ["Payment", "Crypto"],
+    route: {
+      light: "/library/blindpay-light.svg",
+      dark: "/library/blindpay-dark.svg",
+    },
+    wordmark: {
+      light: "/library/blindpay-wordmark-light.svg",
+      dark: "/library/blindpay-wordmark-dark.svg",
+    },
+    url: "https://blindpay.com",
+  },
+  {
     title: "Devin",
     category: ["AI", "Devtool"],
     route: "/library/devin.svg",
