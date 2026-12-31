@@ -5363,4 +5363,14 @@ export const svgs: iSVG[] = [
     },
     url: "https://amux.ai/",
   },
+  {
+    title: "PlayNHost",
+    category: "Hosting",
+    route: "/library/playnhost.svg",
+    wordmark: {
+      light: "/library/playnhost-wordmark-light.svg",
+      dark: "/library/playnhost-wordmark-dark.svg",
+    },
+    url: "https://playnhost.com/",
+  },
 ];
