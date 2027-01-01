@@ -5363,4 +5363,18 @@ export const svgs: iSVG[] = [
     },
     url: "https://amux.ai/",
   },
+  {
+    title: "pdfmarkdown.app",
+    category: ["Software"],
+    route: {
+      light: "/library/pdfmarkdown-light.svg",
+      dark: "/library/pdfmarkdown-dark.svg",
+    },
+    wordmark: {
+      light: "/library/pdfmarkdown-wordmark-light.svg",
+      dark: "/library/pdfmarkdown-wordmark-dark.svg",
+    },
+    brandUrl: "https://pdfmarkdown.app/brand",
+    url: "https://pdfmarkdown.app/",
+  },
 ];
