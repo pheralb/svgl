@@ -5363,4 +5363,10 @@ export const svgs: iSVG[] = [
     },
     url: "https://amux.ai/",
   },
+  {
+    title: "Xanguard",
+    category: ["Devtool", "Software"],
+    route: "/library/xanguard.svg",
+    url: "https://xanguard.tech/",
+  },
 ];
